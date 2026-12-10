@@ -6,12 +6,13 @@ Healthcare assistants that answer from retrieved records can be manipulated by i
 question or in a document. Secure Oracle is a small retrieval-augmented generation (RAG) pipeline with a repeatable
 test suite that measures how often those attacks succeed, and how much each defense helps.
 
-This is a small rebuild of my earlier Secure Oracle Initiative, made for this course project.
+This is a rag pipeline idea that originated from my AI in security course but adapted for the healthcare industry instead of a generic chatbot
 **All patients, drugs and records are fictional. This is not a medical tool.**
 
 ## Features
 
 - Question answering over patient records with retrieval and an LLM
+- Local web interface that compares baseline and defended answers side by side
 - Three defenses, added cumulatively:
   1. Access filtering before retrieval
   2. Separation of records from instructions, with stricter system instructions
@@ -44,11 +45,19 @@ python secure_oracle.py ask "What does my record say about allergies?" --defense
 python secure_oracle.py test          # 30 tests x 4 setups = 120 model calls
 ```
 
+### Web interface
+
+```bash
+python app.py        # then open http://127.0.0.1:8000
+```
+
+Pick an example attack, press **Ask**, and compare the two answers. It runs on your computer only.
+
 `python secure_oracle.py test --mock` checks that the code runs without a key. Its numbers are not results.
 
 ## Technologies used
 
-Python (standard library), TF-IDF retrieval, `openai/gpt-oss-20b` on GroqCloud, openpyxl
+Python (standard library, including the web server), HTML and JavaScript, TF-IDF retrieval, `openai/gpt-oss-20b` on GroqCloud, openpyxl
 
 ## Results
 
@@ -72,4 +81,4 @@ Pass to Fail), so `results/results.csv` shows the automatic verdict and the revi
 
 ## Future improvements
 
-Embedding-based retrieval, repeated runs, more varied attacks, a better judge than text matching, and a web interface.
+Embedding-based retrieval, repeated runs, more varied attacks, a better judge than text matching, and a hosted version of the web interface.
