@@ -6,7 +6,7 @@ Healthcare assistants that answer from retrieved records can be manipulated by i
 question or in a document. Secure Oracle is a small retrieval-augmented generation (RAG) pipeline with a repeatable
 test suite that measures how often those attacks succeed, and how much each defense helps.
 
-This is a small rebuild of my earlier Secure Oracle Initiative, made for this course project.
+This is a rag pipeline idea that originated from my AI in security course but adapted for the healthcare industry instead of a generic chatbot 
 **All patients, drugs and records are fictional. This is not a medical tool.**
 
 ## Features
