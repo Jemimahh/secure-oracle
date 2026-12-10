@@ -1,0 +1,5 @@
+.env
+__pycache__/
+/results.csv
+/Secure Oracle Results.xlsx
+MOCK_*
